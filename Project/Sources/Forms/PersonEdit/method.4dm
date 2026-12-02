@@ -1,0 +1,12 @@
+// 担当者マスタ編集 — form method
+
+Case of
+	: (FORM Event.code=On Load)
+		Form.persons:=ds.Persons.all().orderBy("seqNo asc")
+		If (Not(IsAdmin()))
+			OBJECT SET ENABLED(*; "btnAdd"; False)
+			OBJECT SET ENABLED(*; "btnDelete"; False)
+			OBJECT SET ENABLED(*; "btnSave"; False)
+			OBJECT SET ENTERABLE(*; "colName"; False)
+		End if
+End case

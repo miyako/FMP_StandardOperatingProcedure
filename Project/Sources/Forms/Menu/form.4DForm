@@ -1,0 +1,152 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "作業標準書管理",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 480,
+					"height": 640,
+					"fill": "#2C3E50",
+					"stroke": "#2C3E50",
+					"name": "bg"
+				},
+				"titleLabel": {
+					"type": "text",
+					"text": "作業標準書管理",
+					"left": 0,
+					"top": 72,
+					"width": 480,
+					"height": 44,
+					"fontSize": 28,
+					"fontWeight": "bold",
+					"textAlign": "center",
+					"stroke": "#FFFFFF",
+					"name": "titleLabel"
+				},
+				"subtitleLabel": {
+					"type": "text",
+					"text": "作業標準書・分類・資格・担当者を一元管理します",
+					"left": 0,
+					"top": 120,
+					"width": 480,
+					"height": 22,
+					"fontSize": 13,
+					"textAlign": "center",
+					"stroke": "#B0BEC5",
+					"name": "subtitleLabel"
+				},
+				"btnSops": {
+					"type": "button",
+					"text": "作業標準書一覧",
+					"left": 100,
+					"top": 180,
+					"width": 280,
+					"height": 44,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnSops.4dm",
+					"name": "btnSops"
+				},
+				"btnCategory": {
+					"type": "button",
+					"text": "分類マスタ編集",
+					"left": 100,
+					"top": 232,
+					"width": 280,
+					"height": 44,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnCategory.4dm",
+					"name": "btnCategory"
+				},
+				"btnQualification": {
+					"type": "button",
+					"text": "資格マスタ編集",
+					"left": 100,
+					"top": 284,
+					"width": 280,
+					"height": 44,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnQualification.4dm",
+					"name": "btnQualification"
+				},
+				"btnPerson": {
+					"type": "button",
+					"text": "担当者マスタ編集",
+					"left": 100,
+					"top": 336,
+					"width": 280,
+					"height": 44,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnPerson.4dm",
+					"name": "btnPerson"
+				},
+				"btnSettings": {
+					"type": "button",
+					"text": "設定",
+					"left": 100,
+					"top": 388,
+					"width": 280,
+					"height": 44,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnSettings.4dm",
+					"name": "btnSettings"
+				},
+				"btnAbout": {
+					"type": "button",
+					"text": "About",
+					"left": 100,
+					"top": 440,
+					"width": 280,
+					"height": 44,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnAbout.4dm",
+					"name": "btnAbout"
+				},
+				"btnQuit": {
+					"type": "button",
+					"text": "終了",
+					"left": 100,
+					"top": 492,
+					"width": 280,
+					"height": 44,
+					"action": "quit",
+					"name": "btnQuit"
+				}
+			}
+		}
+	],
+	"method": "method.4dm"
+}

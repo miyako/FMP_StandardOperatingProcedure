@@ -1,0 +1,96 @@
+{
+	"success": true,
+	"errors": [
+		{
+			"message": "The function or property delete does not exist on type cs.CategorySSelection. (550.2)",
+			"isError": false,
+			"code": {
+				"type": "formObjectMethod",
+				"formName": "CategoryEdit",
+				"objectName": "btnDelL",
+				"path": "[projectForm]/CategoryEdit/btnDelL",
+				"file": "[object File]"
+			},
+			"line": 13,
+			"lineInFile": 13
+		},
+		{
+			"message": "The function or property delete does not exist on type cs.CategoryMSelection. (550.2)",
+			"isError": false,
+			"code": {
+				"type": "formObjectMethod",
+				"formName": "CategoryEdit",
+				"objectName": "btnDelL",
+				"path": "[projectForm]/CategoryEdit/btnDelL",
+				"file": "[object File]"
+			},
+			"line": 14,
+			"lineInFile": 14
+		},
+		{
+			"message": "The function or property delete does not exist on type cs.RequiredQualificationsSelection. (550.2)",
+			"isError": false,
+			"code": {
+				"type": "formObjectMethod",
+				"formName": "QualificationEdit",
+				"objectName": "btnDelete",
+				"path": "[projectForm]/QualificationEdit/btnDelete",
+				"file": "[object File]"
+			},
+			"line": 13,
+			"lineInFile": 13
+		},
+		{
+			"message": "The function or property delete does not exist on type cs.CategorySSelection. (550.2)",
+			"isError": false,
+			"code": {
+				"type": "formObjectMethod",
+				"formName": "CategoryEdit",
+				"objectName": "btnDelM",
+				"path": "[projectForm]/CategoryEdit/btnDelM",
+				"file": "[object File]"
+			},
+			"line": 13,
+			"lineInFile": 13
+		},
+		{
+			"message": "The function or property delete does not exist on type cs.SopDetailsSelection. (550.2)",
+			"isError": false,
+			"code": {
+				"type": "formObjectMethod",
+				"formName": "SopList",
+				"objectName": "btnDelete",
+				"path": "[projectForm]/SopList/btnDelete",
+				"file": "[object File]"
+			},
+			"line": 13,
+			"lineInFile": 13
+		},
+		{
+			"message": "The function or property delete does not exist on type cs.RevisionsSelection. (550.2)",
+			"isError": false,
+			"code": {
+				"type": "formObjectMethod",
+				"formName": "SopList",
+				"objectName": "btnDelete",
+				"path": "[projectForm]/SopList/btnDelete",
+				"file": "[object File]"
+			},
+			"line": 14,
+			"lineInFile": 14
+		},
+		{
+			"message": "The function or property delete does not exist on type cs.RequiredQualificationsSelection. (550.2)",
+			"isError": false,
+			"code": {
+				"type": "formObjectMethod",
+				"formName": "SopList",
+				"objectName": "btnDelete",
+				"path": "[projectForm]/SopList/btnDelete",
+				"file": "[object File]"
+			},
+			"line": 15,
+			"lineInFile": 15
+		}
+	]
+}

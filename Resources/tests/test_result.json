@@ -1,0 +1,99 @@
+{
+	"pass": true,
+	"results": [
+		{
+			"check": "seed runs",
+			"before": 0,
+			"after": 3
+		},
+		{
+			"check": "count 設定_AppSettings",
+			"ok": true
+		},
+		{
+			"check": "count 分類大_CategoryL",
+			"ok": true
+		},
+		{
+			"check": "count 分類中_CategoryM",
+			"ok": true
+		},
+		{
+			"check": "count 分類小_CategoryS",
+			"ok": true
+		},
+		{
+			"check": "count 標準書H_SopHeaders",
+			"ok": true
+		},
+		{
+			"check": "count 標準書D_SopDetails",
+			"ok": true
+		},
+		{
+			"check": "count 申請改訂_Revisions",
+			"ok": true
+		},
+		{
+			"check": "count 資格_Qualifications",
+			"ok": true
+		},
+		{
+			"check": "count 必要資格_RequiredQualifications",
+			"ok": true
+		},
+		{
+			"check": "count 担当者_Persons",
+			"ok": true
+		},
+		{
+			"check": "author relation",
+			"name": "担当 一郎"
+		},
+		{
+			"check": "details relation",
+			"count": 3
+		},
+		{
+			"check": "appliedCount",
+			"value": 2
+		},
+		{
+			"check": "createdAt verbatim",
+			"ok": true
+		},
+		{
+			"check": "stateText applied",
+			"ok": true
+		},
+		{
+			"check": "stateText pending",
+			"ok": true
+		},
+		{
+			"check": "login admin",
+			"role": "admin"
+		},
+		{
+			"check": "IsAdmin true",
+			"ok": true
+		},
+		{
+			"check": "login user",
+			"role": "user"
+		},
+		{
+			"check": "login rejects wrong",
+			"ok": true
+		},
+		{
+			"check": "maxCode CategoryS",
+			"ok": true
+		},
+		{
+			"check": "save stamps",
+			"ok": true
+		}
+	],
+	"failures": []
+}

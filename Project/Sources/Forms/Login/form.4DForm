@@ -1,0 +1,130 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "作業標準書管理",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 480,
+					"height": 360,
+					"fill": "#2C3E50",
+					"stroke": "#2C3E50",
+					"name": "bg"
+				},
+				"titleLabel": {
+					"type": "text",
+					"text": "作業標準書管理",
+					"left": 0,
+					"top": 64,
+					"width": 480,
+					"height": 44,
+					"fontSize": 28,
+					"fontWeight": "bold",
+					"textAlign": "center",
+					"stroke": "#FFFFFF",
+					"name": "titleLabel"
+				},
+				"subtitleLabel": {
+					"type": "text",
+					"text": "作業標準書・改訂申請・履歴を一元管理します",
+					"left": 0,
+					"top": 112,
+					"width": 480,
+					"height": 22,
+					"fontSize": 13,
+					"textAlign": "center",
+					"stroke": "#B0BEC5",
+					"name": "subtitleLabel"
+				},
+				"accountLabel": {
+					"type": "text",
+					"text": "アカウント",
+					"left": 80,
+					"top": 172,
+					"width": 100,
+					"height": 20,
+					"fontSize": 13,
+					"textAlign": "right",
+					"name": "accountLabel"
+				},
+				"accountInput": {
+					"type": "input",
+					"dataSource": "Form.account",
+					"dataSourceTypeHint": "text",
+					"left": 190,
+					"top": 168,
+					"width": 210,
+					"height": 26,
+					"name": "accountInput"
+				},
+				"passwordLabel": {
+					"type": "text",
+					"text": "パスワード",
+					"left": 80,
+					"top": 208,
+					"width": 100,
+					"height": 20,
+					"fontSize": 13,
+					"textAlign": "right",
+					"name": "passwordLabel"
+				},
+				"passwordInput": {
+					"type": "input",
+					"dataSource": "Form.password",
+					"dataSourceTypeHint": "text",
+					"left": 190,
+					"top": 204,
+					"width": 210,
+					"height": 26,
+					"name": "passwordInput"
+				},
+				"btnLogin": {
+					"type": "button",
+					"text": "ログイン",
+					"left": 190,
+					"top": 252,
+					"width": 210,
+					"height": 36,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnLogin.4dm",
+					"name": "btnLogin"
+				},
+				"hintLabel": {
+					"type": "text",
+					"text": "admin / admin　　user / パスワードなし",
+					"left": 0,
+					"top": 308,
+					"width": 480,
+					"height": 18,
+					"fontSize": 11,
+					"textAlign": "center",
+					"stroke": "#90A4AE",
+					"name": "hintLabel"
+				}
+			}
+		}
+	]
+}

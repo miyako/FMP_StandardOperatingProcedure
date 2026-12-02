@@ -1,0 +1,784 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="FMP_StandardOperatingProcedure" uuid="B0000000000000000000000000000000" collation_locale="ja">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="AppSettings" uuid="A0010000000000000000000000000000" id="1">
+		<field name="ID" uuid="F0010001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">主キー</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0010002000000000000000000000000" type="10" limiting_length="255" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0010003000000000000000000000000" type="10" limiting_length="255" id="3">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0010004000000000000000000000000" type="10" limiting_length="255" id="4">
+			<field_extra>
+				<comment format="text">作成者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0010005000000000000000000000000" type="10" limiting_length="255" id="5">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0010006000000000000000000000000" type="10" limiting_length="255" id="6">
+			<field_extra>
+				<comment format="text">修正者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="appName" uuid="F0010003000000000000000000000000" type="14" id="7">
+			<field_extra>
+				<comment format="text">アプリ名</comment>
+			</field_extra>
+		</field>
+		<field name="logoRef" uuid="F0010004000000000000000000000000" type="10" limiting_length="255" id="8">
+			<field_extra>
+				<comment format="text">ロゴ (container reference token; picture not exported by fmptools)</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+	</table>
+	<table name="CategoryL" uuid="A0020000000000000000000000000000" id="2">
+		<field name="ID" uuid="F0020001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">主キー</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0020002000000000000000000000000" type="10" limiting_length="255" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0020003000000000000000000000000" type="10" limiting_length="255" id="3">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0020004000000000000000000000000" type="10" limiting_length="255" id="4">
+			<field_extra>
+				<comment format="text">作成者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0020005000000000000000000000000" type="10" limiting_length="255" id="5">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0020006000000000000000000000000" type="10" limiting_length="255" id="6">
+			<field_extra>
+				<comment format="text">修正者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="code" uuid="F0020003000000000000000000000000" type="10" limiting_length="255" id="7">
+			<field_extra>
+				<comment format="text">分類大ID</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0020004000000000000000000000000" type="14" id="8">
+			<field_extra>
+				<comment format="text">分類大</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+	</table>
+	<table name="CategoryM" uuid="A0030000000000000000000000000000" id="3">
+		<field name="ID" uuid="F0030001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">主キー</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0030002000000000000000000000000" type="10" limiting_length="255" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0030003000000000000000000000000" type="10" limiting_length="255" id="3">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0030004000000000000000000000000" type="10" limiting_length="255" id="4">
+			<field_extra>
+				<comment format="text">作成者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0030005000000000000000000000000" type="10" limiting_length="255" id="5">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0030006000000000000000000000000" type="10" limiting_length="255" id="6">
+			<field_extra>
+				<comment format="text">修正者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="lCode" uuid="F0030003000000000000000000000000" type="10" limiting_length="255" id="7">
+			<field_extra>
+				<comment format="text">分類大ID</comment>
+			</field_extra>
+		</field>
+		<field name="code" uuid="F0030004000000000000000000000000" type="10" limiting_length="255" id="8">
+			<field_extra>
+				<comment format="text">分類中ID</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0030005000000000000000000000000" type="14" id="9">
+			<field_extra>
+				<comment format="text">分類中</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
+	</table>
+	<table name="CategoryS" uuid="A0040000000000000000000000000000" id="4">
+		<field name="ID" uuid="F0040001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">主キー</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0040002000000000000000000000000" type="10" limiting_length="255" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0040003000000000000000000000000" type="10" limiting_length="255" id="3">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0040004000000000000000000000000" type="10" limiting_length="255" id="4">
+			<field_extra>
+				<comment format="text">作成者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0040005000000000000000000000000" type="10" limiting_length="255" id="5">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0040006000000000000000000000000" type="10" limiting_length="255" id="6">
+			<field_extra>
+				<comment format="text">修正者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="lCode" uuid="F0040003000000000000000000000000" type="10" limiting_length="255" id="7">
+			<field_extra>
+				<comment format="text">分類大ID</comment>
+			</field_extra>
+		</field>
+		<field name="mCode" uuid="F0040004000000000000000000000000" type="10" limiting_length="255" id="8">
+			<field_extra>
+				<comment format="text">分類中ID</comment>
+			</field_extra>
+		</field>
+		<field name="code" uuid="F0040005000000000000000000000000" type="10" limiting_length="255" id="9">
+			<field_extra>
+				<comment format="text">分類小ID</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0040006000000000000000000000000" type="14" id="10">
+			<field_extra>
+				<comment format="text">分類小</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
+	</table>
+	<table name="Persons" uuid="A0050000000000000000000000000000" id="5">
+		<field name="ID" uuid="F0050001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">主キー</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0050002000000000000000000000000" type="10" limiting_length="255" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0050003000000000000000000000000" type="10" limiting_length="255" id="3">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0050004000000000000000000000000" type="10" limiting_length="255" id="4">
+			<field_extra>
+				<comment format="text">作成者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0050005000000000000000000000000" type="10" limiting_length="255" id="5">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0050006000000000000000000000000" type="10" limiting_length="255" id="6">
+			<field_extra>
+				<comment format="text">修正者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="code" uuid="F0050003000000000000000000000000" type="10" limiting_length="255" id="7">
+			<field_extra>
+				<comment format="text">担当者ID</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0050004000000000000000000000000" type="14" id="8">
+			<field_extra>
+				<comment format="text">担当者</comment>
+			</field_extra>
+		</field>
+		<field name="seqNo" uuid="F0050005000000000000000000000000" type="4" id="9">
+			<field_extra>
+				<comment format="text">No</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0050001000000000000000000000000"/>
+	</table>
+	<table name="Qualifications" uuid="A0060000000000000000000000000000" id="6">
+		<field name="ID" uuid="F0060001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">主キー</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0060002000000000000000000000000" type="10" limiting_length="255" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0060003000000000000000000000000" type="10" limiting_length="255" id="3">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0060004000000000000000000000000" type="10" limiting_length="255" id="4">
+			<field_extra>
+				<comment format="text">作成者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0060005000000000000000000000000" type="10" limiting_length="255" id="5">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0060006000000000000000000000000" type="10" limiting_length="255" id="6">
+			<field_extra>
+				<comment format="text">修正者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="code" uuid="F0060003000000000000000000000000" type="10" limiting_length="255" id="7">
+			<field_extra>
+				<comment format="text">資格ID</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0060004000000000000000000000000" type="14" id="8">
+			<field_extra>
+				<comment format="text">資格名</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0060001000000000000000000000000"/>
+	</table>
+	<table name="SopHeaders" uuid="A0070000000000000000000000000000" id="7">
+		<field name="ID" uuid="F0070001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">主キー</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0070002000000000000000000000000" type="10" limiting_length="255" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0070003000000000000000000000000" type="10" limiting_length="255" id="3">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0070004000000000000000000000000" type="10" limiting_length="255" id="4">
+			<field_extra>
+				<comment format="text">作成者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0070005000000000000000000000000" type="10" limiting_length="255" id="5">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0070006000000000000000000000000" type="10" limiting_length="255" id="6">
+			<field_extra>
+				<comment format="text">修正者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="seqNo" uuid="F0070007000000000000000000000000" type="4" id="7">
+			<field_extra>
+				<comment format="text">No</comment>
+			</field_extra>
+		</field>
+		<field name="docNo" uuid="F0070008000000000000000000000000" type="10" limiting_length="255" id="8">
+			<field_extra>
+				<comment format="text">文書番号</comment>
+			</field_extra>
+		</field>
+		<field name="title" uuid="F0070009000000000000000000000000" type="14" id="9">
+			<field_extra>
+				<comment format="text">作業標準書名</comment>
+			</field_extra>
+		</field>
+		<field name="createdDate" uuid="F0070010000000000000000000000000" type="8" id="10">
+			<field_extra>
+				<comment format="text">作成日</comment>
+			</field_extra>
+		</field>
+		<field name="approvedDate" uuid="F0070011000000000000000000000000" type="8" id="11">
+			<field_extra>
+				<comment format="text">承認日 (empty while unapproved)</comment>
+			</field_extra>
+		</field>
+		<field name="authorID" uuid="F0070012000000000000000000000000" type="4" id="12">
+			<field_extra>
+				<comment format="text"><![CDATA[作成者ID -> Persons.ID]]></comment>
+			</field_extra>
+		</field>
+		<field name="approverID" uuid="F0070013000000000000000000000000" type="4" id="13">
+			<field_extra>
+				<comment format="text"><![CDATA[承認者ID -> Persons.ID (0 while unapproved)]]></comment>
+			</field_extra>
+		</field>
+		<field name="inUse" uuid="F0070014000000000000000000000000" type="1" id="14">
+			<field_extra>
+				<comment format="text">B|使用中</comment>
+			</field_extra>
+		</field>
+		<field name="lCode" uuid="F0070003000000000000000000000000" type="10" limiting_length="255" id="15">
+			<field_extra>
+				<comment format="text">分類大ID</comment>
+			</field_extra>
+		</field>
+		<field name="mCode" uuid="F0070004000000000000000000000000" type="10" limiting_length="255" id="16">
+			<field_extra>
+				<comment format="text">分類中ID</comment>
+			</field_extra>
+		</field>
+		<field name="sCode" uuid="F0070005000000000000000000000000" type="10" limiting_length="255" id="17">
+			<field_extra>
+				<comment format="text">分類小ID</comment>
+			</field_extra>
+		</field>
+		<field name="fmNo" uuid="F0070006000000000000000000000000" type="10" limiting_length="255" id="18">
+			<field_extra>
+				<comment format="text">標準書HID (original FileMaker header id, provenance)</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0070001000000000000000000000000"/>
+	</table>
+	<table name="SopDetails" uuid="A0080000000000000000000000000000" id="8">
+		<field name="ID" uuid="F0080001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">主キー</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0080002000000000000000000000000" type="10" limiting_length="255" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0080003000000000000000000000000" type="10" limiting_length="255" id="3">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0080004000000000000000000000000" type="10" limiting_length="255" id="4">
+			<field_extra>
+				<comment format="text">作成者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0080005000000000000000000000000" type="10" limiting_length="255" id="5">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0080006000000000000000000000000" type="10" limiting_length="255" id="6">
+			<field_extra>
+				<comment format="text">修正者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="step" uuid="F0080007000000000000000000000000" type="14" id="7">
+			<field_extra>
+				<comment format="text">作業手順</comment>
+			</field_extra>
+		</field>
+		<field name="criticalPoint" uuid="F0080008000000000000000000000000" type="14" id="8">
+			<field_extra>
+				<comment format="text">急所</comment>
+			</field_extra>
+		</field>
+		<field name="notes" uuid="F0080009000000000000000000000000" type="14" id="9">
+			<field_extra>
+				<comment format="text">備考</comment>
+			</field_extra>
+		</field>
+		<field name="inUse" uuid="F0080010000000000000000000000000" type="1" id="10">
+			<field_extra>
+				<comment format="text">B|使用中</comment>
+			</field_extra>
+		</field>
+		<field name="objState1" uuid="F0080011000000000000000000000000" type="10" limiting_length="255" id="11">
+			<field_extra>
+				<comment format="text">OBJ1 (FileMaker UI state, kept verbatim minus PUA; unused in the port)</comment>
+			</field_extra>
+		</field>
+		<field name="objState2" uuid="F0080012000000000000000000000000" type="10" limiting_length="255" id="12">
+			<field_extra>
+				<comment format="text">OBJ2 (FileMaker UI state)</comment>
+			</field_extra>
+		</field>
+		<field name="objState3" uuid="F0080013000000000000000000000000" type="10" limiting_length="255" id="13">
+			<field_extra>
+				<comment format="text">OBJ3 (FileMaker UI state)</comment>
+			</field_extra>
+		</field>
+		<field name="objState4" uuid="F0080014000000000000000000000000" type="10" limiting_length="255" id="14">
+			<field_extra>
+				<comment format="text">OBJ4 (FileMaker UI state)</comment>
+			</field_extra>
+		</field>
+		<field name="headerID" uuid="F0080003000000000000000000000000" type="4" id="15">
+			<field_extra>
+				<comment format="text"><![CDATA[標準書HID -> SopHeaders.ID]]></comment>
+			</field_extra>
+		</field>
+		<field name="fmNo" uuid="F0080004000000000000000000000000" type="10" limiting_length="255" id="16">
+			<field_extra>
+				<comment format="text">標準書DID (original FileMaker detail id, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="seqNo" uuid="F0080005000000000000000000000000" type="4" id="17">
+			<field_extra>
+				<comment format="text">No</comment>
+			</field_extra>
+		</field>
+		<field name="workItem" uuid="F0080006000000000000000000000000" type="14" id="18">
+			<field_extra>
+				<comment format="text">作業項目</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0080001000000000000000000000000"/>
+	</table>
+	<table name="Revisions" uuid="A0090000000000000000000000000000" id="9">
+		<field name="ID" uuid="F0090001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">主キー</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0090002000000000000000000000000" type="10" limiting_length="255" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0090003000000000000000000000000" type="10" limiting_length="255" id="3">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0090004000000000000000000000000" type="10" limiting_length="255" id="4">
+			<field_extra>
+				<comment format="text">作成者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0090005000000000000000000000000" type="10" limiting_length="255" id="5">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0090006000000000000000000000000" type="10" limiting_length="255" id="6">
+			<field_extra>
+				<comment format="text">修正者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="content" uuid="F0090007000000000000000000000000" type="14" id="7">
+			<field_extra>
+				<comment format="text">内容</comment>
+			</field_extra>
+		</field>
+		<field name="reason" uuid="F0090008000000000000000000000000" type="14" id="8">
+			<field_extra>
+				<comment format="text">理由</comment>
+			</field_extra>
+		</field>
+		<field name="revisedDate" uuid="F0090009000000000000000000000000" type="8" id="9">
+			<field_extra>
+				<comment format="text">改訂日 (empty while the application is pending)</comment>
+			</field_extra>
+		</field>
+		<field name="reviserID" uuid="F0090010000000000000000000000000" type="4" id="10">
+			<field_extra>
+				<comment format="text"><![CDATA[改訂者ID -> Persons.ID (0 while pending)]]></comment>
+			</field_extra>
+		</field>
+		<field name="applied" uuid="F0090011000000000000000000000000" type="1" id="11">
+			<field_extra>
+				<comment format="text">B|改訂 (true = revision applied, false = application pending)</comment>
+			</field_extra>
+		</field>
+		<field name="headerID" uuid="F0090003000000000000000000000000" type="4" id="12">
+			<field_extra>
+				<comment format="text"><![CDATA[標準書HID -> SopHeaders.ID]]></comment>
+			</field_extra>
+		</field>
+		<field name="revNo" uuid="F0090004000000000000000000000000" type="4" id="13">
+			<field_extra>
+				<comment format="text">改訂番号</comment>
+			</field_extra>
+		</field>
+		<field name="applyDate" uuid="F0090005000000000000000000000000" type="8" id="14">
+			<field_extra>
+				<comment format="text">申請日</comment>
+			</field_extra>
+		</field>
+		<field name="applicantID" uuid="F0090006000000000000000000000000" type="4" id="15">
+			<field_extra>
+				<comment format="text"><![CDATA[申請者ID -> Persons.ID]]></comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0090001000000000000000000000000"/>
+	</table>
+	<table name="RequiredQualifications" uuid="A0100000000000000000000000000000" id="10">
+		<field name="ID" uuid="F0100001000000000000000000000000" type="4" unique="true" autosequence="true" not_null="true" id="1">
+			<field_extra>
+				<comment format="text">主キー</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0100002000000000000000000000000" type="10" limiting_length="255" id="2">
+			<field_extra>
+				<comment format="text">主キー (original FileMaker UUID, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdAt" uuid="F0100003000000000000000000000000" type="10" limiting_length="255" id="3">
+			<field_extra>
+				<comment format="text">作成情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="createdBy" uuid="F0100004000000000000000000000000" type="10" limiting_length="255" id="4">
+			<field_extra>
+				<comment format="text">作成者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedAt" uuid="F0100005000000000000000000000000" type="10" limiting_length="255" id="5">
+			<field_extra>
+				<comment format="text">修正情報タイムスタンプ (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="modifiedBy" uuid="F0100006000000000000000000000000" type="10" limiting_length="255" id="6">
+			<field_extra>
+				<comment format="text">修正者 (text, provenance)</comment>
+			</field_extra>
+		</field>
+		<field name="headerID" uuid="F0100003000000000000000000000000" type="4" id="7">
+			<field_extra>
+				<comment format="text"><![CDATA[標準書HID -> SopHeaders.ID]]></comment>
+			</field_extra>
+		</field>
+		<field name="qualificationID" uuid="F0100004000000000000000000000000" type="4" id="8">
+			<field_extra>
+				<comment format="text"><![CDATA[資格ID -> Qualifications.ID]]></comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0100001000000000000000000000000"/>
+	</table>
+	<relation uuid="D0010000000000000000000000000000" name_Nto1="header" name_1toN="details" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0080003000000000000000000000000" name="headerID">
+				<table_ref uuid="A0080000000000000000000000000000" name="SopDetails"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0070001000000000000000000000000" name="ID">
+				<table_ref uuid="A0070000000000000000000000000000" name="SopHeaders"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0020000000000000000000000000000" name_Nto1="header" name_1toN="revisions" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0090003000000000000000000000000" name="headerID">
+				<table_ref uuid="A0090000000000000000000000000000" name="Revisions"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0070001000000000000000000000000" name="ID">
+				<table_ref uuid="A0070000000000000000000000000000" name="SopHeaders"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0030000000000000000000000000000" name_Nto1="header" name_1toN="requiredQualifications" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0100003000000000000000000000000" name="headerID">
+				<table_ref uuid="A0100000000000000000000000000000" name="RequiredQualifications"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0070001000000000000000000000000" name="ID">
+				<table_ref uuid="A0070000000000000000000000000000" name="SopHeaders"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0040000000000000000000000000000" name_Nto1="qualification" name_1toN="requiredFor" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0100004000000000000000000000000" name="qualificationID">
+				<table_ref uuid="A0100000000000000000000000000000" name="RequiredQualifications"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0060001000000000000000000000000" name="ID">
+				<table_ref uuid="A0060000000000000000000000000000" name="Qualifications"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0050000000000000000000000000000" name_Nto1="author" name_1toN="authoredHeaders" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0070012000000000000000000000000" name="authorID">
+				<table_ref uuid="A0070000000000000000000000000000" name="SopHeaders"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0050001000000000000000000000000" name="ID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Persons"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0060000000000000000000000000000" name_Nto1="approver" name_1toN="approvedHeaders" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0070013000000000000000000000000" name="approverID">
+				<table_ref uuid="A0070000000000000000000000000000" name="SopHeaders"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0050001000000000000000000000000" name="ID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Persons"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0070000000000000000000000000000" name_Nto1="applicant" name_1toN="appliedRevisions" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0090006000000000000000000000000" name="applicantID">
+				<table_ref uuid="A0090000000000000000000000000000" name="Revisions"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0050001000000000000000000000000" name="ID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Persons"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0080000000000000000000000000000" name_Nto1="reviser" name_1toN="revisedRevisions" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0090010000000000000000000000000" name="reviserID">
+				<table_ref uuid="A0090000000000000000000000000000" name="Revisions"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0050001000000000000000000000000" name="ID">
+				<table_ref uuid="A0050000000000000000000000000000" name="Persons"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0010001000000000000000000000000" type="1">
+		<field_ref uuid="F0010001000000000000000000000000" name="ID">
+			<table_ref uuid="A0010000000000000000000000000000" name="AppSettings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0020001000000000000000000000000" type="1">
+		<field_ref uuid="F0020001000000000000000000000000" name="ID">
+			<table_ref uuid="A0020000000000000000000000000000" name="CategoryL"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0030001000000000000000000000000" type="1">
+		<field_ref uuid="F0030001000000000000000000000000" name="ID">
+			<table_ref uuid="A0030000000000000000000000000000" name="CategoryM"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0040001000000000000000000000000" type="1">
+		<field_ref uuid="F0040001000000000000000000000000" name="ID">
+			<table_ref uuid="A0040000000000000000000000000000" name="CategoryS"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0050001000000000000000000000000" type="1">
+		<field_ref uuid="F0050001000000000000000000000000" name="ID">
+			<table_ref uuid="A0050000000000000000000000000000" name="Persons"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0060001000000000000000000000000" type="1">
+		<field_ref uuid="F0060001000000000000000000000000" name="ID">
+			<table_ref uuid="A0060000000000000000000000000000" name="Qualifications"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0070001000000000000000000000000" type="1">
+		<field_ref uuid="F0070001000000000000000000000000" name="ID">
+			<table_ref uuid="A0070000000000000000000000000000" name="SopHeaders"/>
+		</field_ref>
+	</index>
+	<index kind="keywords" uuid="C0070009000000000000000000000000" type="7">
+		<field_ref uuid="F0070009000000000000000000000000" name="title">
+			<table_ref uuid="A0070000000000000000000000000000" name="SopHeaders"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0070012000000000000000000000000" type="3">
+		<field_ref uuid="F0070012000000000000000000000000" name="authorID">
+			<table_ref uuid="A0070000000000000000000000000000" name="SopHeaders"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0070013000000000000000000000000" type="3">
+		<field_ref uuid="F0070013000000000000000000000000" name="approverID">
+			<table_ref uuid="A0070000000000000000000000000000" name="SopHeaders"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0080001000000000000000000000000" type="1">
+		<field_ref uuid="F0080001000000000000000000000000" name="ID">
+			<table_ref uuid="A0080000000000000000000000000000" name="SopDetails"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0080003000000000000000000000000" type="3">
+		<field_ref uuid="F0080003000000000000000000000000" name="headerID">
+			<table_ref uuid="A0080000000000000000000000000000" name="SopDetails"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0090001000000000000000000000000" type="1">
+		<field_ref uuid="F0090001000000000000000000000000" name="ID">
+			<table_ref uuid="A0090000000000000000000000000000" name="Revisions"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0090003000000000000000000000000" type="3">
+		<field_ref uuid="F0090003000000000000000000000000" name="headerID">
+			<table_ref uuid="A0090000000000000000000000000000" name="Revisions"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0090006000000000000000000000000" type="3">
+		<field_ref uuid="F0090006000000000000000000000000" name="applicantID">
+			<table_ref uuid="A0090000000000000000000000000000" name="Revisions"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0090010000000000000000000000000" type="3">
+		<field_ref uuid="F0090010000000000000000000000000" name="reviserID">
+			<table_ref uuid="A0090000000000000000000000000000" name="Revisions"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0100001000000000000000000000000" type="1">
+		<field_ref uuid="F0100001000000000000000000000000" name="ID">
+			<table_ref uuid="A0100000000000000000000000000000" name="RequiredQualifications"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100003000000000000000000000000" type="3">
+		<field_ref uuid="F0100003000000000000000000000000" name="headerID">
+			<table_ref uuid="A0100000000000000000000000000000" name="RequiredQualifications"/>
+		</field_ref>
+	</index>
+	<index kind="regular" uuid="C0100004000000000000000000000000" type="3">
+		<field_ref uuid="F0100004000000000000000000000000" name="qualificationID">
+			<table_ref uuid="A0100000000000000000000000000000" name="RequiredQualifications"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="true"/>
+	</base_extra>
+</base>

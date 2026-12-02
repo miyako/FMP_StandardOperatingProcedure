@@ -1,0 +1,98 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "About",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"headerRect": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 480,
+					"height": 56,
+					"fill": "#2C3E50",
+					"stroke": "#2C3E50",
+					"name": "headerRect"
+				},
+				"headerTitle": {
+					"type": "text",
+					"text": "About",
+					"left": 20,
+					"top": 14,
+					"width": 440,
+					"height": 28,
+					"fontSize": 20,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF",
+					"name": "headerTitle"
+				},
+				"titleLabel": {
+					"type": "text",
+					"text": "作業標準書管理",
+					"left": 0,
+					"top": 80,
+					"width": 480,
+					"height": 36,
+					"fontSize": 24,
+					"fontWeight": "bold",
+					"textAlign": "center",
+					"name": "titleLabel"
+				},
+				"versionLabel": {
+					"type": "text",
+					"text": "4D port of the Claris sample app 0121",
+					"left": 0,
+					"top": 124,
+					"width": 480,
+					"height": 20,
+					"fontSize": 12,
+					"textAlign": "center",
+					"stroke": "#546E7A",
+					"name": "versionLabel"
+				},
+				"bodyLabel": {
+					"type": "text",
+					"text": "元のサンプル App は Claris International Inc. および株式会社ideetouch が\\n公開している「作業標準書管理」です。\\n\\nこのリポジトリはその 4D への移植であり、原作の承諾を示すものでは\\nありません。元の .fmp12 はリポジトリに含まれていません。\\n\\nアカウント:  admin / admin　　user / パスワードなし",
+					"left": 40,
+					"top": 180,
+					"width": 400,
+					"height": 180,
+					"fontSize": 12,
+					"textAlign": "center",
+					"name": "bodyLabel"
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "閉じる",
+					"left": 190,
+					"top": 380,
+					"width": 120,
+					"height": 36,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnClose.4dm",
+					"name": "btnClose"
+				}
+			}
+		}
+	]
+}

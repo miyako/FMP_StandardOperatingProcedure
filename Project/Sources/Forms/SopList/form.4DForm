@@ -1,0 +1,387 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "作業標準書一覧",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"headerRect": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 760,
+					"height": 56,
+					"fill": "#2C3E50",
+					"stroke": "#2C3E50",
+					"name": "headerRect"
+				},
+				"headerTitle": {
+					"type": "text",
+					"text": "作業標準書一覧",
+					"left": 20,
+					"top": 14,
+					"width": 720,
+					"height": 28,
+					"fontSize": 20,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF",
+					"name": "headerTitle"
+				},
+				"lblL": {
+					"type": "text",
+					"text": "大分類",
+					"left": 20,
+					"top": 70,
+					"width": 60,
+					"height": 20,
+					"fontSize": 13,
+					"textAlign": "left",
+					"name": "lblL"
+				},
+				"dropL": {
+					"type": "dropdown",
+					"dataSource": "Form.dropL",
+					"dataSourceTypeHint": "object",
+					"left": 84,
+					"top": 66,
+					"width": 120,
+					"height": 26,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/dropL.4dm",
+					"name": "dropL"
+				},
+				"lblM": {
+					"type": "text",
+					"text": "中分類",
+					"left": 220,
+					"top": 70,
+					"width": 60,
+					"height": 20,
+					"fontSize": 13,
+					"textAlign": "left",
+					"name": "lblM"
+				},
+				"dropM": {
+					"type": "dropdown",
+					"dataSource": "Form.dropM",
+					"dataSourceTypeHint": "object",
+					"left": 284,
+					"top": 66,
+					"width": 120,
+					"height": 26,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/dropM.4dm",
+					"name": "dropM"
+				},
+				"lblS": {
+					"type": "text",
+					"text": "小分類",
+					"left": 420,
+					"top": 70,
+					"width": 60,
+					"height": 20,
+					"fontSize": 13,
+					"textAlign": "left",
+					"name": "lblS"
+				},
+				"dropS": {
+					"type": "dropdown",
+					"dataSource": "Form.dropS",
+					"dataSourceTypeHint": "object",
+					"left": 484,
+					"top": 66,
+					"width": 120,
+					"height": 26,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/dropS.4dm",
+					"name": "dropS"
+				},
+				"lblTitle": {
+					"type": "text",
+					"text": "作業標準書名",
+					"left": 20,
+					"top": 102,
+					"width": 90,
+					"height": 20,
+					"fontSize": 13,
+					"textAlign": "left",
+					"name": "lblTitle"
+				},
+				"searchInput": {
+					"type": "input",
+					"dataSource": "Form.searchText",
+					"dataSourceTypeHint": "text",
+					"left": 114,
+					"top": 98,
+					"width": 210,
+					"height": 26,
+					"placeholder": "名称を検索",
+					"name": "searchInput"
+				},
+				"btnSearch": {
+					"type": "button",
+					"text": "検索",
+					"left": 340,
+					"top": 96,
+					"width": 80,
+					"height": 32,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnSearch.4dm",
+					"name": "btnSearch"
+				},
+				"countLabel": {
+					"type": "input",
+					"dataSource": "Form.countText",
+					"dataSourceTypeHint": "text",
+					"left": 640,
+					"top": 66,
+					"width": 100,
+					"height": 24,
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fontSize": 13,
+					"fontWeight": "normal",
+					"name": "countLabel"
+				},
+				"lbSops": {
+					"type": "listbox",
+					"left": 20,
+					"top": 136,
+					"width": 720,
+					"height": 360,
+					"resizingMode": "legacy",
+					"columns": [
+						{
+							"name": "colNo",
+							"dataSource": "This.seqNo",
+							"width": 50,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrNo",
+								"text": "No",
+								"textAlign": "center"
+							},
+							"textAlign": "center"
+						},
+						{
+							"name": "colInUse",
+							"dataSource": "This.inUse",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrInUse",
+								"text": "使用中"
+							},
+							"textAlign": "center"
+						},
+						{
+							"name": "colDocNo",
+							"dataSource": "This.docNo",
+							"width": 80,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrDocNo",
+								"text": "文書番号"
+							}
+						},
+						{
+							"name": "colTitle",
+							"dataSource": "This.title",
+							"width": 180,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrTitle",
+								"text": "作業標準書名"
+							}
+						},
+						{
+							"name": "colAuthor",
+							"dataSource": "This.author.name",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrAuthor",
+								"text": "作成者"
+							}
+						},
+						{
+							"name": "colCreated",
+							"dataSource": "This.createdDate",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrCreated",
+								"text": "作成日"
+							}
+						},
+						{
+							"name": "colApprover",
+							"dataSource": "This.approver.name",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrApprover",
+								"text": "承認者"
+							}
+						},
+						{
+							"name": "colApproved",
+							"dataSource": "This.approvedDate",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrApproved",
+								"text": "承認日"
+							}
+						},
+						{
+							"name": "colRevCount",
+							"dataSource": "This.appliedCount",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrRevCount",
+								"text": "改訂"
+							},
+							"textAlign": "center"
+						}
+					],
+					"name": "lbSops",
+					"currentItemSource": "Form.selected",
+					"events": [
+						"onDoubleClick"
+					],
+					"method": "ObjectMethods/lbSops.4dm",
+					"dataSource": "Form.sops"
+				},
+				"btnBack": {
+					"type": "button",
+					"text": "戻る",
+					"left": 20,
+					"top": 520,
+					"width": 80,
+					"height": 32,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnBack.4dm",
+					"name": "btnBack"
+				},
+				"btnSearch2": {
+					"type": "button",
+					"text": "No並替",
+					"left": 110,
+					"top": 520,
+					"width": 90,
+					"height": 32,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnSort.4dm",
+					"name": "btnSort"
+				},
+				"btnAdd": {
+					"type": "button",
+					"text": "追加",
+					"left": 210,
+					"top": 520,
+					"width": 80,
+					"height": 32,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnAdd.4dm",
+					"name": "btnAdd"
+				},
+				"btnDetail": {
+					"type": "button",
+					"text": "明細",
+					"left": 300,
+					"top": 520,
+					"width": 80,
+					"height": 32,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnDetail.4dm",
+					"name": "btnDetail"
+				},
+				"btnDelete": {
+					"type": "button",
+					"text": "削除",
+					"left": 390,
+					"top": 520,
+					"width": 80,
+					"height": 32,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnDelete.4dm",
+					"name": "btnDelete"
+				},
+				"btnApply": {
+					"type": "button",
+					"text": "申請",
+					"left": 480,
+					"top": 520,
+					"width": 80,
+					"height": 32,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnApply.4dm",
+					"name": "btnApply"
+				},
+				"btnHistory": {
+					"type": "button",
+					"text": "履歴",
+					"left": 570,
+					"top": 520,
+					"width": 80,
+					"height": 32,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnHistory.4dm",
+					"name": "btnHistory"
+				}
+			}
+		}
+	],
+	"method": "method.4dm"
+}

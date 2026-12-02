@@ -1,0 +1,12 @@
+// 資格マスタ編集 — form method
+
+Case of
+	: (FORM Event.code=On Load)
+		Form.quals:=ds.Qualifications.all().orderBy("code asc")
+		If (Not(IsAdmin()))
+			OBJECT SET ENABLED(*; "btnAdd"; False)
+			OBJECT SET ENABLED(*; "btnDelete"; False)
+			OBJECT SET ENABLED(*; "btnSave"; False)
+			OBJECT SET ENTERABLE(*; "colName"; False)
+		End if
+End case

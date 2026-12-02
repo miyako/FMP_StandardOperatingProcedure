@@ -1,0 +1,233 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 20,
+	"bottomMargin": 20,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "改訂履歴",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"headerRect": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 760,
+					"height": 56,
+					"fill": "#2C3E50",
+					"stroke": "#2C3E50",
+					"name": "headerRect"
+				},
+				"headerTitle": {
+					"type": "text",
+					"text": "改訂履歴",
+					"left": 20,
+					"top": 14,
+					"width": 720,
+					"height": 28,
+					"fontSize": 20,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF",
+					"name": "headerTitle"
+				},
+				"lblDocNo": {
+					"type": "text",
+					"text": "文書番号",
+					"left": 20,
+					"top": 68,
+					"width": 80,
+					"height": 20,
+					"fontSize": 13,
+					"textAlign": "right",
+					"name": "lblDocNo"
+				},
+				"valDocNo": {
+					"type": "input",
+					"dataSource": "Form.docNoText",
+					"dataSourceTypeHint": "text",
+					"left": 104,
+					"top": 66,
+					"width": 90,
+					"height": 24,
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"name": "valDocNo"
+				},
+				"lblTitle": {
+					"type": "text",
+					"text": "作業標準書名",
+					"left": 210,
+					"top": 68,
+					"width": 100,
+					"height": 20,
+					"fontSize": 13,
+					"textAlign": "right",
+					"name": "lblTitle"
+				},
+				"valTitle": {
+					"type": "input",
+					"dataSource": "Form.titleText",
+					"dataSourceTypeHint": "text",
+					"left": 314,
+					"top": 66,
+					"width": 300,
+					"height": 24,
+					"enterable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"name": "valTitle"
+				},
+				"lbRevisions": {
+					"type": "listbox",
+					"left": 20,
+					"top": 104,
+					"width": 720,
+					"height": 330,
+					"resizingMode": "legacy",
+					"columns": [
+						{
+							"name": "colRevNo",
+							"dataSource": "This.revNo",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrRevNo",
+								"text": "改訂",
+								"textAlign": "center"
+							},
+							"textAlign": "center"
+						},
+						{
+							"name": "colApplyDate",
+							"dataSource": "This.applyDate",
+							"width": 100,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrApplyDate",
+								"text": "申請日"
+							}
+						},
+						{
+							"name": "colApplicant",
+							"dataSource": "This.applicant.name",
+							"width": 100,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrApplicant",
+								"text": "申請者"
+							}
+						},
+						{
+							"name": "colContent",
+							"dataSource": "This.content",
+							"width": 180,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrContent",
+								"text": "内容"
+							}
+						},
+						{
+							"name": "colReason",
+							"dataSource": "This.reason",
+							"width": 140,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrReason",
+								"text": "理由"
+							}
+						},
+						{
+							"name": "colState",
+							"dataSource": "This.stateText",
+							"width": 70,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrState",
+								"text": "状態"
+							},
+							"textAlign": "center"
+						},
+						{
+							"name": "colRevisedDate",
+							"dataSource": "This.revisedDate",
+							"width": 100,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrRevisedDate",
+								"text": "改訂日"
+							}
+						},
+						{
+							"name": "colReviser",
+							"dataSource": "This.reviserText",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"header": {
+								"name": "hdrReviser",
+								"text": "改訂者"
+							}
+						}
+					],
+					"name": "lbRevisions",
+					"currentItemSource": "Form.selected",
+					"dataSource": "Form.revisions"
+				},
+				"btnBack": {
+					"type": "button",
+					"text": "戻る",
+					"left": 20,
+					"top": 470,
+					"width": 80,
+					"height": 32,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnBack.4dm",
+					"name": "btnBack"
+				},
+				"btnApprove": {
+					"type": "button",
+					"text": "承認",
+					"left": 110,
+					"top": 470,
+					"width": 80,
+					"height": 32,
+					"events": [
+						"onClick"
+					],
+					"method": "ObjectMethods/btnApprove.4dm",
+					"name": "btnApprove"
+				}
+			}
+		}
+	],
+	"method": "method.4dm"
+}
