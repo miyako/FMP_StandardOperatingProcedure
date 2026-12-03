@@ -93,6 +93,7 @@
 					"type": "input",
 					"dataSource": "Form.password",
 					"dataSourceTypeHint": "text",
+					"fontFamily": "%password",
 					"left": 190,
 					"top": 204,
 					"width": 210,
@@ -126,5 +127,6 @@
 				}
 			}
 		}
-	]
+	],
+	"method": "method.4dm"
 }

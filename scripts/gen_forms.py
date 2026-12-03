@@ -121,13 +121,28 @@ d = form("Login", "作業標準書管理", 480, 360, {
                         dataSourceTypeHint="text", left=190, top=168, width=210, height=26),
     "passwordLabel": label("passwordLabel", "パスワード", 80, 208, 100),
     "passwordInput": obj("passwordInput", type="input", dataSource="Form.password",
-                         dataSourceTypeHint="text", left=190, top=204, width=210, height=26),
+                         dataSourceTypeHint="text", fontFamily="%password",
+                         left=190, top=204, width=210, height=26),
     "btnLogin": obj("btnLogin", type="button", text="ログイン", left=190, top=252, width=210,
                     height=36, events=["onClick"], method="ObjectMethods/btnLogin.4dm"),
     "hintLabel": obj("hintLabel", type="text",
                      text="admin / admin　　user / パスワードなし", left=0, top=308, width=480,
                      height=18, fontSize=11, textAlign="center", stroke="#90A4AE"),
-}, events=["onLoad"])
+}, method='''// ログイン — form method
+
+Case of
+	: (FORM Event.code=On Load)
+		// 空データ ({}) で開いたとき Form.account / Form.password は Null に
+		// なる。Null のまま CheckLogin の Text パラメータに渡すと引数結合で
+		// タイプエラーになるため、空文字列に初期化する。
+		If (Form.account=Null)
+			Form.account:=""
+		End if
+		If (Form.password=Null)
+			Form.password:=""
+		End if
+End case
+''', events=["onLoad"])
 written.append(d)
 write_methods(d, {
     "btnLogin.4dm": '''// ログイン — validate the account against the original sample credentials
