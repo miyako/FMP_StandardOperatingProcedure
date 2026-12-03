@@ -14,7 +14,7 @@
 	"events": [
 		"onLoad"
 	],
-	"windowTitle": "作業標準書管理",
+	"windowTitle": "ログイン",
 	"destination": "detailScreen",
 	"pages": [
 		{
@@ -76,6 +76,7 @@
 					"top": 168,
 					"width": 210,
 					"height": 26,
+					"multiline": "no",
 					"name": "accountInput"
 				},
 				"passwordLabel": {
@@ -98,6 +99,7 @@
 					"top": 204,
 					"width": 210,
 					"height": 26,
+					"multiline": "no",
 					"name": "passwordInput"
 				},
 				"btnLogin": {

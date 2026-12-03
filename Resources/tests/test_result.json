@@ -3,7 +3,7 @@
 	"results": [
 		{
 			"check": "seed runs",
-			"before": 0,
+			"before": 3,
 			"after": 3
 		},
 		{

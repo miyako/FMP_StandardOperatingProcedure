@@ -143,3 +143,19 @@ Findings that cost time and are easy to re-trip over:
   type cs.XSelection") mix real defects (dataclass-level calls) with
   model noise (`entitySelection.delete()`); verify each empirically
   before dismissing.
+- **Login → hub flow**: open the login form **modally** and let its
+  default button `ACCEPT()` (sets `OK=1`); the *startup method* opens
+  the menu hub with `DIALOG(...; *)` *after* the login dialog returns.
+  Opening a non-modal dialog from inside another dialog does not work
+  reliably: the child dialog is tied to the parent's lifetime, and
+  `CANCEL`/`ACCEPT` from that context target an unpredictable dialog.
+  Also give each top-level window a **distinct title** — `OpenWindow`
+  reuses windows by title match, and two windows titled
+  「作業標準書管理」 (login + menu) made the login button appear to
+  "just close the window". `DIALOG` returning does **not** close the
+  window opened by `Open form window` — `CLOSE WINDOW` it explicitly.
+- **Single-line inputs** should set `"multiline": "no"` explicitly
+  (multi-line ones `"yes"`); leaving it out lets 4D guess.
+- Null form dataSources passed into typed `#DECLARE(... : Text)`
+  parameters raise the argument-binding type error — initialize them
+  in the form's On Load (`If (Form.x=Null) Form.x:=""`).

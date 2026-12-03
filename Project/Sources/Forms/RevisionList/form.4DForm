@@ -68,6 +68,7 @@
 					"hideFocusRing": true,
 					"fontSize": 13,
 					"fontWeight": "bold",
+					"multiline": "no",
 					"name": "valDocNo"
 				},
 				"lblTitle": {
@@ -94,6 +95,7 @@
 					"hideFocusRing": true,
 					"fontSize": 13,
 					"fontWeight": "bold",
+					"multiline": "no",
 					"name": "valTitle"
 				},
 				"lbRevisions": {

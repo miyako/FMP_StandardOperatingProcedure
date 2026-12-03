@@ -17,6 +17,10 @@ End use
 $form:=New object()
 
 Case of
+	: ($formName="Login")
+		// let the capture chain's accept exercise the real login path
+		$form.account:="admin"
+		$form.password:="admin"
 	: ($formName="SopDetail") | ($formName="RevisionList") | ($formName="RevisionForm")
 		$form.header:=ds.SopHeaders.query("docNo = :1"; "23-001").first()
 	: ($formName="Settings")

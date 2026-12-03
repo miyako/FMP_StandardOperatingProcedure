@@ -63,6 +63,7 @@
 					"top": 74,
 					"width": 300,
 					"height": 26,
+					"multiline": "no",
 					"name": "appNameInput"
 				},
 				"lblLogo": {
@@ -89,6 +90,7 @@
 					"hideFocusRing": true,
 					"fontSize": 13,
 					"fontWeight": "normal",
+					"multiline": "no",
 					"name": "valLogo"
 				},
 				"noteLogo": {

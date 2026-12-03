@@ -35,7 +35,7 @@ def label(name, text, left, top, width=120, align="right", color=None):
 def value(name, ds, left, top, width=200, bold=False):
     return obj(name, type="input", dataSource=ds, dataSourceTypeHint="text", left=left, top=top,
                width=width, height=24, enterable=False, borderStyle="none", hideFocusRing=True,
-               fontSize=13, fontWeight="bold" if bold else "normal")
+               fontSize=13, fontWeight="bold" if bold else "normal", multiline="no")
 
 def button(name, text, left, top, w=110, h=32):
     return obj(name, type="button", text=text, left=left, top=top, width=w, height=h,
@@ -107,7 +107,7 @@ written = []
 # =========================================================================
 # Login
 # =========================================================================
-d = form("Login", "作業標準書管理", 480, 360, {
+d = form("Login", "ログイン", 480, 360, {
     "bg": obj("bg", type="rectangle", left=0, top=0, width=480, height=360,
               fill="#2C3E50", stroke="#2C3E50"),
     "titleLabel": obj("titleLabel", type="text", text="作業標準書管理", left=0, top=64,
@@ -118,11 +118,12 @@ d = form("Login", "作業標準書管理", 480, 360, {
                          width=480, height=22, fontSize=13, textAlign="center", stroke="#B0BEC5"),
     "accountLabel": label("accountLabel", "アカウント", 80, 172, 100),
     "accountInput": obj("accountInput", type="input", dataSource="Form.account",
-                        dataSourceTypeHint="text", left=190, top=168, width=210, height=26),
+                        dataSourceTypeHint="text", left=190, top=168, width=210, height=26,
+                        multiline="no"),
     "passwordLabel": label("passwordLabel", "パスワード", 80, 208, 100),
     "passwordInput": obj("passwordInput", type="input", dataSource="Form.password",
                          dataSourceTypeHint="text", fontFamily="%password",
-                         left=190, top=204, width=210, height=26),
+                         left=190, top=204, width=210, height=26, multiline="no"),
     "btnLogin": obj("btnLogin", type="button", text="ログイン", left=190, top=252, width=210,
                     height=36, events=["onClick"], method="ObjectMethods/btnLogin.4dm"),
     "hintLabel": obj("hintLabel", type="text",
@@ -151,7 +152,9 @@ var $ok : Boolean
 
 $ok:=CheckLogin(Form.account; Form.password)
 If ($ok)
-	OpenWindow("Menu"; "作業標準書管理"; New object("role"; Storage.auth.role); False)
+	// ログインダイアログを OK=1 で閉じる。Menu ハブは起動メソッド（Start）
+	// が DIALOG の返りを見て開く。ここで開くと、親ダイアログの終了時に
+	// 非モーダル Dialog も破棄され、CANCEL/ACCEPT の対象も不定になる。
 	ACCEPT()
 Else
 	ALERT("アカウントまたはパスワードが正しくありません。")
@@ -241,6 +244,7 @@ d = form("SopList", "作業標準書一覧", 780, 620, {
     "dropS": dropdown("dropS", "Form.dropS", 484, 66, 120),
     "lblTitle": label("lblTitle", "作業標準書名", 20, 102, 90, "left"),
     "searchInput": obj("searchInput", type="input", dataSource="Form.searchText",
+                       multiline="no",
                        dataSourceTypeHint="text", left=114, top=98, width=210, height=26,
                        placeholder="名称を検索"),
     "btnSearch": button("btnSearch", "検索", 340, 96, 80),
@@ -1155,7 +1159,8 @@ d = form("Settings", "設定", 500, 400, {
     **header("設定", 480),
     "lblAppName": label("lblAppName", "アプリ名", 20, 78, 90),
     "appNameInput": obj("appNameInput", type="input", dataSource="Form.appName",
-                        dataSourceTypeHint="text", left=114, top=74, width=300, height=26),
+                        dataSourceTypeHint="text", left=114, top=74, width=300, height=26,
+                        multiline="no"),
     "lblLogo": label("lblLogo", "ロゴ", 20, 118, 90),
     "valLogo": value("valLogo", "Form.logoText", 114, 116, 300),
     "noteLogo": obj("noteLogo", type="text",
