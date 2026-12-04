@@ -159,3 +159,26 @@ Findings that cost time and are easy to re-trip over:
 - Null form dataSources passed into typed `#DECLARE(... : Text)`
   parameters raise the argument-binding type error — initialize them
   in the form's On Load (`If (Form.x=Null) Form.x:=""`).
+- **Canvas shrink trap**: with `rightMargin`/`bottomMargin` 0 and no
+  full-bleed background, the form canvas shrinks to the
+  rightmost/bottommost *object* extent — footer buttons end exactly on
+  the window bottom edge. Fix: paint a full-bleed `pageBg` rectangle on
+  **page 0** (visible on every page) sized to the content extent plus a
+  20pt painted bottom margin; a top-level `width`/`height` does **not**
+  size the window or canvas.
+- **Vertical resizing**: `windowSizingY: "variable"` +
+  `windowMinHeight` makes the window resizable; list boxes get
+  `sizingY: "grow"`, footer buttons `sizingY: "move"`. But rectangles
+  never auto-grow and `SET WINDOW RECT` fires **neither** On Resize nor
+  auto-sizing (only real user drags do), so the list forms also carry a
+  deterministic `On Resize` handler (`UIResize_listForm`) that lays out
+  pageBg, the list box and the footer buttons from
+  `GET WINDOW RECT` minus the 28pt macOS title bar; it is idempotent
+  with auto-sizing. Verify resize behavior by *dragging* the window
+  edge — `SET WINDOW RECT` reproduces nothing.
+- **Pin `colorScheme: "light"`** on every form: the FileMaker originals
+  are fixed-light designs; without pinning the macOS appearance flips
+  system widget colors under them (the black-label incident).
+- `var $a : Type; $b : Type` is a runtime syntax error (48) — one type
+  list per declaration: `var $a; $b : Type`. `New process` takes a
+  method **name** (Text), not a `Formula`, in 21.2.

@@ -71,4 +71,6 @@ Case of
 			OBJECT SET ENABLED(*; "btnDeleteDetail"; False)
 			OBJECT SET ENABLED(*; "chkInUse"; False)
 		End if
+	: (FORM Event.code=On Resize)
+		UIResize_listForm("lbDetails"; 772; 212; 58; 20; "btnBack,20,80;btnSave,110,80;btnAddDetail,200,90;btnDeleteDetail,300,90;btnApply,390,80;btnHistory,480,80")
 End case

@@ -11,4 +11,6 @@ Case of
 		If (Not(IsAdmin()))
 			OBJECT SET ENABLED(*; "btnDelete"; False)
 		End if
+	: (FORM Event.code=On Resize)
+		UIResize_listForm("lbSops"; 760; 136; 24; 20; "btnBack,20,80;btnSearch2,110,90;btnAdd,210,80;btnDetail,300,80;btnDelete,390,80;btnApply,480,80;btnHistory,570,80")
 End case

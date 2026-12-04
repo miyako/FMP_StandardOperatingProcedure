@@ -3,10 +3,11 @@
 		"version": "1",
 		"kind": "form"
 	},
+	"colorScheme": "light",
 	"windowSizingX": "fixed",
-	"windowSizingY": "fixed",
+	"windowSizingY": "variable",
 	"windowMinWidth": 0,
-	"windowMinHeight": 0,
+	"windowMinHeight": 522,
 	"windowMaxWidth": 32767,
 	"windowMaxHeight": 32767,
 	"rightMargin": 0,
@@ -18,7 +19,19 @@
 	"destination": "detailScreen",
 	"pages": [
 		{
-			"objects": {}
+			"objects": {
+				"pageBg": {
+					"type": "rectangle",
+					"name": "pageBg",
+					"left": 0,
+					"top": 0,
+					"width": 760,
+					"height": 522,
+					"fill": "#FFFFFF",
+					"stroke": "#FFFFFF",
+					"sizingY": "grow"
+				}
+			}
 		},
 		{
 			"objects": {
@@ -201,7 +214,8 @@
 					"name": "lbRevisions",
 					"currentItemSource": "Form.selected",
 					"dataSource": "Form.revisions",
-					"listboxType": "collection"
+					"listboxType": "collection",
+					"sizingY": "grow"
 				},
 				"btnBack": {
 					"type": "button",
@@ -214,7 +228,8 @@
 						"onClick"
 					],
 					"method": "ObjectMethods/btnBack.4dm",
-					"name": "btnBack"
+					"name": "btnBack",
+					"sizingY": "move"
 				},
 				"btnApprove": {
 					"type": "button",
@@ -227,7 +242,8 @@
 						"onClick"
 					],
 					"method": "ObjectMethods/btnApprove.4dm",
-					"name": "btnApprove"
+					"name": "btnApprove",
+					"sizingY": "move"
 				}
 			}
 		}

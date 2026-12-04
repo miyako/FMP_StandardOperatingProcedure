@@ -24,3 +24,4 @@ Thumbs.db
 # Scratch output
 /output/
 Resources/tests/scratch.json
+Resources/tests/events.txt

@@ -3,10 +3,11 @@
 		"version": "1",
 		"kind": "form"
 	},
+	"colorScheme": "light",
 	"windowSizingX": "fixed",
-	"windowSizingY": "fixed",
+	"windowSizingY": "variable",
 	"windowMinWidth": 0,
-	"windowMinHeight": 0,
+	"windowMinHeight": 572,
 	"windowMaxWidth": 32767,
 	"windowMaxHeight": 32767,
 	"rightMargin": 0,
@@ -18,7 +19,19 @@
 	"destination": "detailScreen",
 	"pages": [
 		{
-			"objects": {}
+			"objects": {
+				"pageBg": {
+					"type": "rectangle",
+					"name": "pageBg",
+					"left": 0,
+					"top": 0,
+					"width": 760,
+					"height": 572,
+					"fill": "#FFFFFF",
+					"stroke": "#FFFFFF",
+					"sizingY": "grow"
+				}
+			}
 		},
 		{
 			"objects": {
@@ -290,7 +303,8 @@
 					],
 					"method": "ObjectMethods/lbSops.4dm",
 					"dataSource": "Form.sops",
-					"listboxType": "collection"
+					"listboxType": "collection",
+					"sizingY": "grow"
 				},
 				"btnBack": {
 					"type": "button",
@@ -303,7 +317,8 @@
 						"onClick"
 					],
 					"method": "ObjectMethods/btnBack.4dm",
-					"name": "btnBack"
+					"name": "btnBack",
+					"sizingY": "move"
 				},
 				"btnSearch2": {
 					"type": "button",
@@ -316,7 +331,8 @@
 						"onClick"
 					],
 					"method": "ObjectMethods/btnSort.4dm",
-					"name": "btnSort"
+					"name": "btnSort",
+					"sizingY": "move"
 				},
 				"btnAdd": {
 					"type": "button",
@@ -329,7 +345,8 @@
 						"onClick"
 					],
 					"method": "ObjectMethods/btnAdd.4dm",
-					"name": "btnAdd"
+					"name": "btnAdd",
+					"sizingY": "move"
 				},
 				"btnDetail": {
 					"type": "button",
@@ -342,7 +359,8 @@
 						"onClick"
 					],
 					"method": "ObjectMethods/btnDetail.4dm",
-					"name": "btnDetail"
+					"name": "btnDetail",
+					"sizingY": "move"
 				},
 				"btnDelete": {
 					"type": "button",
@@ -355,7 +373,8 @@
 						"onClick"
 					],
 					"method": "ObjectMethods/btnDelete.4dm",
-					"name": "btnDelete"
+					"name": "btnDelete",
+					"sizingY": "move"
 				},
 				"btnApply": {
 					"type": "button",
@@ -368,7 +387,8 @@
 						"onClick"
 					],
 					"method": "ObjectMethods/btnApply.4dm",
-					"name": "btnApply"
+					"name": "btnApply",
+					"sizingY": "move"
 				},
 				"btnHistory": {
 					"type": "button",
@@ -381,7 +401,8 @@
 						"onClick"
 					],
 					"method": "ObjectMethods/btnHistory.4dm",
-					"name": "btnHistory"
+					"name": "btnHistory",
+					"sizingY": "move"
 				}
 			}
 		}

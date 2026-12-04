@@ -3,6 +3,7 @@
 		"version": "1",
 		"kind": "form"
 	},
+	"colorScheme": "light",
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 0,
@@ -18,7 +19,18 @@
 	"destination": "detailScreen",
 	"pages": [
 		{
-			"objects": {}
+			"objects": {
+				"pageBg": {
+					"type": "rectangle",
+					"name": "pageBg",
+					"left": 0,
+					"top": 0,
+					"width": 480,
+					"height": 660,
+					"fill": "#2C3E50",
+					"stroke": "#2C3E50"
+				}
+			}
 		},
 		{
 			"objects": {

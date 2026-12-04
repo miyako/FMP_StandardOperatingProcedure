@@ -77,11 +77,58 @@ def col(name, ds, width, header_text, enterable=False, align=None, halign=None):
         c["header"]["textAlign"] = halign
     return c
 
-def form(name, title, width, height, objects, method=None, events=None, page1_extra=None):
+def form(name, title, width, height, objects, method=None, events=None, page1_extra=None,
+         resizableY=False, bg="#FFFFFF"):
+    # With margins 0 the canvas shrinks to the rightmost/bottommost OBJECT,
+    # so footer buttons end exactly on the window edge ("buttons touch the
+    # bottom"). A full-bleed background rectangle on page 0 sized to the
+    # content extent + a 20pt painted bottom margin fixes the canvas size
+    # AND paints it (page 0 shows on every page).
+    bw = max(o["left"] + o["width"] for o in objects.values())
+    bh = max(o["top"] + o.get("height", 0) for o in objects.values()) + 20
+    page_bg = {"type": "rectangle", "name": "pageBg", "left": 0, "top": 0,
+               "width": bw, "height": bh, "fill": bg, "stroke": bg}
+    # resizableY: list+footer screens grow vertically — list boxes grow,
+    # the bottom button row moves with the window bottom edge
+    if resizableY:
+        page_bg["sizingY"] = "grow"
+        for o in objects.values():
+            if o.get("type") == "listbox":
+                o["sizingY"] = "grow"
+        btns = [o for o in objects.values() if o.get("type") == "button"]
+        if btns:
+            maxb = max(o["top"] + o.get("height", 32) for o in btns)
+            for o in btns:
+                if o["top"] + o.get("height", 32) >= maxb - 40:
+                    o["sizingY"] = "move"
+    resize_branch = ""
+    if resizableY:
+        btns_all = [o for o in objects.values() if o.get("type") == "button"]
+        gap = bh - max(o["top"] + o.get("height", 32) for o in btns_all)
+        lb = next((n, o) for n, o in objects.items() if o.get("type") == "listbox")
+        list_gap = max(o["top"] for o in btns_all) - (lb[1]["top"] + lb[1]["height"])
+        # deterministic On Resize layout: 4D's sizingY grow/move applies on
+        # user drags but did NOT apply on SET WINDOW RECT (measured 21.2);
+        # rectangles never auto-grow. The handler is idempotent, so when
+        # auto-sizing HAS already applied it recomputes the same geometry.
+        spec = ";".join(f"{n},{o['left']},{o['width']}"
+                        for n, o in objects.items()
+                        if o.get("type") == "button"
+                        and o.get("sizingY") == "move")
+        resize_branch = (f'\n\t: (FORM Event.code=On Resize)\n'
+                         f'\t\tUIResize_listForm("{lb[0]}"; {bw}; {lb[1]["top"]}; '
+                         f'{list_gap}; {gap}; "{spec}")\n')
+    # generator-side assertion: no object may reach the canvas edge
+    for n, o in objects.items():
+        assert o["left"] + o["width"] <= bw and o["top"] + o.get("height", 0) <= bh - 12, \
+            f"{name}.{n} touches the canvas edge"
     doc = {
         "$4d": {"version": "1", "kind": "form"},
-        "windowSizingX": "fixed", "windowSizingY": "fixed",
-        "windowMinWidth": 0, "windowMinHeight": 0,
+        # pinned light: the original FileMaker design is fixed-light; without
+        # pinning the OS appearance flips system widget colors under it
+        "colorScheme": "light",
+        "windowSizingX": "fixed", "windowSizingY": "variable" if resizableY else "fixed",
+        "windowMinWidth": 0, "windowMinHeight": bh if resizableY else 0,
         "windowMaxWidth": 32767, "windowMaxHeight": 32767,
         # margins 0: a non-zero margin adds a strip painted with the DEFAULT
         # form background, which seams against fixed dark backgrounds and
@@ -90,7 +137,7 @@ def form(name, title, width, height, objects, method=None, events=None, page1_ex
         "events": events or ["onLoad"],
         "windowTitle": title,
         "destination": "detailScreen",
-        "pages": [{"objects": {}}, {"objects": objects}],
+        "pages": [{"objects": {"pageBg": page_bg}}, {"objects": objects}],
     }
     if method:
         doc["method"] = "method.4dm"
@@ -100,6 +147,10 @@ def form(name, title, width, height, objects, method=None, events=None, page1_ex
         json.dump(doc, f, ensure_ascii=False, indent="\t")
         f.write("\n")
     if method:
+        if resizableY:
+            idx = method.rfind("End case")
+            assert idx > 0, name
+            method = method[:idx] + resize_branch.lstrip("\n") + method[idx:]
         with open(os.path.join(d, "method.4dm"), "w") as f:
             f.write(method)
     return d
@@ -136,7 +187,7 @@ d = form("Login", "ログイン", 480, 360, {
     "hintLabel": obj("hintLabel", type="text",
                      text="admin / admin　　user / パスワードなし", left=0, top=308, width=480,
                      height=18, fontSize=11, textAlign="center", stroke="#90A4AE"),
-}, method='''// ログイン — form method
+}, bg="#2C3E50", method='''// ログイン — form method
 
 Case of
 	: (FORM Event.code=On Load)
@@ -198,7 +249,7 @@ d = form("Menu", "作業標準書管理", 480, 640, {
                     height=44, events=["onClick"], method="ObjectMethods/btnAbout.4dm"),
     "btnQuit": obj("btnQuit", type="button", text="終了", left=100, top=492, width=280,
                    height=44, action="quit"),
-}, method='''// Menu — form method
+}, bg="#2C3E50", method='''// Menu — form method
 
 If (FORM Event.code=On Load)
 	// master-editing and settings are administrator-only, as in the original
@@ -277,7 +328,7 @@ d = form("SopList", "作業標準書一覧", 780, 620, {
     "btnDelete": button("btnDelete", "削除", 390, 520, 80),
     "btnApply": button("btnApply", "申請", 480, 520, 80),
     "btnHistory": button("btnHistory", "履歴", 570, 520, 80),
-}, method='''// 作業標準書一覧 — form method
+}, resizableY=True, method='''// 作業標準書一覧 — form method
 
 Case of
 	: (FORM Event.code=On Load)
@@ -471,7 +522,7 @@ d = form("SopDetail", "作業標準書", 780, 680, {
     "btnDeleteDetail": button("btnDeleteDetail", "項目削除", 300, 600, 90),
     "btnApply": button("btnApply", "申請", 390, 600, 80),
     "btnHistory": button("btnHistory", "履歴", 480, 600, 80),
-}, method='''// 作業標準書 — form method
+}, resizableY=True, method='''// 作業標準書 — form method
 
 var $l; $m; $s : Object
 var $quals : Collection
@@ -679,7 +730,7 @@ d = form("RevisionList", "改訂履歴", 780, 560, {
                            ds="Form.revisions", sel_ds="Form.selected"),
     "btnBack": button("btnBack", "戻る", 20, 470, 80),
     "btnApprove": button("btnApprove", "承認", 110, 470, 80),
-}, method='''// 改訂履歴 — form method
+}, resizableY=True, method='''// 改訂履歴 — form method
 
 Case of
 	: (FORM Event.code=On Load)
@@ -1019,7 +1070,7 @@ d = form("QualificationEdit", "資格マスタ編集", 500, 560, {
     "btnDelete": button("btnDelete", "削除", 120, 460, 90),
     "btnSave": button("btnSave", "保存", 220, 460, 90),
     "btnBack": button("btnBack", "戻る", 320, 460, 80),
-}, method='''// 資格マスタ編集 — form method
+}, resizableY=True, method='''// 資格マスタ編集 — form method
 
 Case of
 	: (FORM Event.code=On Load)
@@ -1101,7 +1152,7 @@ d = form("PersonEdit", "担当者マスタ編集", 500, 560, {
     "btnDelete": button("btnDelete", "削除", 120, 460, 90),
     "btnSave": button("btnSave", "保存", 220, 460, 90),
     "btnBack": button("btnBack", "戻る", 320, 460, 80),
-}, method='''// 担当者マスタ編集 — form method
+}, resizableY=True, method='''// 担当者マスタ編集 — form method
 
 Case of
 	: (FORM Event.code=On Load)
@@ -1278,3 +1329,37 @@ ACCEPT()
 })
 
 print("wrote", len(written), "forms:", ", ".join(written))
+
+
+# --- shared On Resize helper (see form()) ---
+_helper = os.path.join(os.path.dirname(FORMS), "Methods", "UIResize_listForm.4dm")
+os.remove(os.path.join(os.path.dirname(FORMS), "Methods", "UIResize_pageBg.4dm")) \
+    if os.path.exists(os.path.join(os.path.dirname(FORMS), "Methods", "UIResize_pageBg.4dm")) else None
+with open(_helper, "w") as _f:
+    _f.write('''// Deterministic vertical layout for resizable list+footer forms.
+// Called from the On Resize branch; idempotent with 4D's automatic
+// sizingY grow/move (which applies on user drags but not on
+// SET WINDOW RECT, and never applies to rectangles).
+// $contentH derives from the window rect minus the 28pt macOS title bar.
+
+#DECLARE($list : Text; $width : Integer; $listTop : Integer; $listGap : Integer; $gap : Integer; $spec : Text)
+
+var $wl; $wt; $wr; $wb; $win; $contentH; $btnTop; $btnH; $ll; $lt; $lr; $lb : Integer
+var $rows; $parts : Collection
+var $row : Text
+
+$win:=Current form window
+GET WINDOW RECT($wl; $wt; $wr; $wb; $win)
+$contentH:=$wb-$wt-28
+$btnH:=32
+$btnTop:=$contentH-$gap-$btnH
+OBJECT SET COORDINATES(*; "pageBg"; 0; 0; $width; $contentH)
+OBJECT GET COORDINATES(*; $list; $ll; $lt; $lr; $lb)
+OBJECT SET COORDINATES(*; $list; $ll; $listTop; $lr; $btnTop-$listGap)
+$rows:=Split string($spec; ";")
+For each ($row; $rows)
+	$parts:=Split string($row; ",")
+	OBJECT SET COORDINATES(*; $parts[0]; Num($parts[1]); $btnTop; \
+		Num($parts[1])+Num($parts[2]); $btnTop+$btnH)
+End for each
+''')
