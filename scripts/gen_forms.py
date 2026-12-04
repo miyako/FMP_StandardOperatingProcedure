@@ -79,7 +79,10 @@ def form(name, title, width, height, objects, method=None, events=None, page1_ex
         "windowSizingX": "fixed", "windowSizingY": "fixed",
         "windowMinWidth": 0, "windowMinHeight": 0,
         "windowMaxWidth": 32767, "windowMaxHeight": 32767,
-        "rightMargin": 20, "bottomMargin": 20,
+        # margins 0: a non-zero margin adds a strip painted with the DEFAULT
+        # form background, which seams against fixed dark backgrounds and
+        # makes fixed-size forms scroll when the window is restored smaller
+        "rightMargin": 0, "bottomMargin": 0,
         "events": events or ["onLoad"],
         "windowTitle": title,
         "destination": "detailScreen",
@@ -116,11 +119,11 @@ d = form("Login", "ログイン", 480, 360, {
     "subtitleLabel": obj("subtitleLabel", type="text",
                          text="作業標準書・改訂申請・履歴を一元管理します", left=0, top=112,
                          width=480, height=22, fontSize=13, textAlign="center", stroke="#B0BEC5"),
-    "accountLabel": label("accountLabel", "アカウント", 80, 172, 100),
+    "accountLabel": label("accountLabel", "アカウント", 80, 172, 100, color="#ECEFF1"),
     "accountInput": obj("accountInput", type="input", dataSource="Form.account",
                         dataSourceTypeHint="text", left=190, top=168, width=210, height=26,
                         multiline="no"),
-    "passwordLabel": label("passwordLabel", "パスワード", 80, 208, 100),
+    "passwordLabel": label("passwordLabel", "パスワード", 80, 208, 100, color="#ECEFF1"),
     "passwordInput": obj("passwordInput", type="input", dataSource="Form.password",
                          dataSourceTypeHint="text", fontFamily="%password",
                          left=190, top=204, width=210, height=26, multiline="no"),
