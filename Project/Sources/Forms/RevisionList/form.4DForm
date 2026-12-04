@@ -200,7 +200,8 @@
 					],
 					"name": "lbRevisions",
 					"currentItemSource": "Form.selected",
-					"dataSource": "Form.revisions"
+					"dataSource": "Form.revisions",
+					"listboxType": "collection"
 				},
 				"btnBack": {
 					"type": "button",

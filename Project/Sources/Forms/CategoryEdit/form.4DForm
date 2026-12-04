@@ -91,7 +91,8 @@
 					],
 					"name": "lbL",
 					"currentItemSource": "Form.selL",
-					"dataSource": "Form.lList"
+					"dataSource": "Form.lList",
+					"listboxType": "collection"
 				},
 				"btnAddL": {
 					"type": "button",
@@ -166,7 +167,8 @@
 					],
 					"name": "lbM",
 					"currentItemSource": "Form.selM",
-					"dataSource": "Form.mList"
+					"dataSource": "Form.mList",
+					"listboxType": "collection"
 				},
 				"btnAddM": {
 					"type": "button",
@@ -241,7 +243,8 @@
 					],
 					"name": "lbS",
 					"currentItemSource": "Form.selS",
-					"dataSource": "Form.sList"
+					"dataSource": "Form.sList",
+					"listboxType": "collection"
 				},
 				"btnAddS": {
 					"type": "button",

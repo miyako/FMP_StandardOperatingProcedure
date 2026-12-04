@@ -80,7 +80,8 @@
 					],
 					"name": "lbPersons",
 					"currentItemSource": "Form.selected",
-					"dataSource": "Form.persons"
+					"dataSource": "Form.persons",
+					"listboxType": "collection"
 				},
 				"btnAdd": {
 					"type": "button",

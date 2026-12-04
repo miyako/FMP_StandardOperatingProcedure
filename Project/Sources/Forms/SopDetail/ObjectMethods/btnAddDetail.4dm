@@ -4,9 +4,12 @@ var $e : Object
 var $status : Object
 var $max : Real
 
-If (Form.header.ID=0)
+If (Form.header=Null)
 	ALERT("先に作業標準書を保存してください。")
 	return
+End if
+If (Form.details=Null)
+	Form.details:=Form.header.details.orderBy("seqNo asc")
 End if
 $e:=ds.SopDetails.new()
 $e.fmId:=Replace string(Generate UUID; "-"; "")

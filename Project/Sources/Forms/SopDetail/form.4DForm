@@ -209,7 +209,7 @@
 				"lblApproved": {
 					"type": "text",
 					"text": "承認日",
-					"left": 640,
+					"left": 622,
 					"top": 128,
 					"width": 60,
 					"height": 20,
@@ -221,9 +221,9 @@
 					"type": "input",
 					"dataSource": "Form.approvedText",
 					"dataSourceTypeHint": "text",
-					"left": 704,
+					"left": 686,
 					"top": 126,
-					"width": 90,
+					"width": 86,
 					"height": 24,
 					"enterable": false,
 					"borderStyle": "none",
@@ -370,7 +370,8 @@
 					],
 					"name": "lbDetails",
 					"currentItemSource": "Form.selectedDetail",
-					"dataSource": "Form.details"
+					"dataSource": "Form.details",
+					"listboxType": "collection"
 				},
 				"btnBack": {
 					"type": "button",

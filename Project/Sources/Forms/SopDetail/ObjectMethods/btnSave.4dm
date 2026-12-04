@@ -12,6 +12,9 @@ If (Form.header.createdAt="")
 End if
 Form.header.modifiedAt:=Stamp_Now()
 Form.header.modifiedBy:=Storage.auth.role
+If (Form.details=Null)
+	Form.details:=Form.header.details.orderBy("seqNo asc")
+End if
 $status:=Form.header.save()
 If (Not($status.success))
 	ALERT("保存に失敗しました: "+$status.errors[0].message)

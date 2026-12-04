@@ -80,7 +80,8 @@
 					],
 					"name": "lbQuals",
 					"currentItemSource": "Form.selected",
-					"dataSource": "Form.quals"
+					"dataSource": "Form.quals",
+					"listboxType": "collection"
 				},
 				"btnAdd": {
 					"type": "button",
